@@ -7,7 +7,12 @@
 	$firstName = "";
 	$lastName = "";
 
-	$conn = new mysqli("localhost", "USERNAME", "PASSWORD", "DATABASE"); 	
+	$conn = new mysqli(
+		getenv('DB_HOST'),
+		getenv('DB_USER'),
+		getenv('DB_PASSWORD'),
+		getenv('DB_NAME')
+	);	
 	if( $conn->connect_error )
 	{
 		returnWithError( $conn->connect_error );
